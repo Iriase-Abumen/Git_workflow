@@ -1,0 +1,7 @@
+# Build artifacts
+build/
+*.pyc
+__pycache__/
+
+# Secrets
+.env
