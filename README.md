@@ -34,3 +34,55 @@ Commands used to connect and sync with GitHub:
 
 ## Collaboration
 Pull requests are listed in the Links section above and in this repo's Pull requests tab.
+
+## Step-by-step workflow I followed
+1. **Setup:** `git config --global user.name` and `user.email`, then `git init`.
+2. **Initial commit:** `git add README.md` then `git commit -m "Add README with project title"`.
+3. **Second commit:** `git add app.py` then `git commit -m "Add app.py with Hello message"`, kept separate so each commit is atomic.
+4. **Feature branch:** `git switch -c feature/greeting`, changed `app.py` to ask for a name, committed.
+5. **Conflict:** changed the same line of `app.py` on `main`, then ran `git merge feature/greeting`, which stopped with a conflict. I edited `app.py`, removed the `<<<<<<<`, `=======` and `>>>>>>>` markers, then ran `git add app.py` and `git commit`.
+6. **Remote sync:** `git remote add origin <url>`, `git push -u origin main`, `git push origin feature/greeting`, `git push origin v1.0.0`.
+7. **Fork and PR to another project:** forked octocat/Spoon-Knife, cloned my fork, created `feature/add-my-note`, pushed it, and opened [pull request 42681](https://github.com/octocat/Spoon-Knife/pull/42681).
+8. **Hygiene:** created `.gitignore` (build/, *.pyc, __pycache__/, .env) and tagged `v1.0.0`.
+9. **Collaboration in this repo:** created `docs/explain-readme`, pushed it, opened [pull request 1](https://github.com/Iriase-Abumen/Git_workflow/pull/1), merged it, then ran `git pull` to sync.
+
+## Evidence: commit graph
+```text
+* 188635e (HEAD -> docs/workflow-evidence, origin/main, origin/HEAD, main) added screenshots
+*   3898a24 Merge pull request #1 from Iriase-Abumen/docs/explain-readme
+|\  
+| * d2e5071 (origin/docs/explain-readme, docs/explain-readme) Document initial commit, key concepts, branches and remote sync
+|/  
+* e63a45f Add links to fork and pull request
+* 31ef4e4 (tag: v1.0.0) Add .gitignore for build artifacts and secrets
+*   6c44927 Merge branch 'feature/greeting'
+|\  
+| * 81119b8 (origin/feature/greeting, feature/greeting) Made app.py personal by asking fo rname
+* | e057d24 change greeting main
+|/  
+* c70015f Add app.py with Hello message
+* d06b038 Add README with project title
+```
+
+## Evidence: branches (local and remote)
+```text
+  docs/explain-readme
+* docs/workflow-evidence
+  feature/greeting
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/docs/explain-readme
+  remotes/origin/feature/greeting
+  remotes/origin/main
+```
+
+## Evidence: tags
+```text
+v1.0.0
+```
+
+## Evidence: remote
+```text
+origin	https://github.com/Iriase-Abumen/Git_workflow.git (fetch)
+origin	https://github.com/Iriase-Abumen/Git_workflow.git (push)
+```
