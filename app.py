@@ -1,1 +1,2 @@
-Print("Hello form main branch")
+name = input("Your name")
+print(f"Hello, {name}")
