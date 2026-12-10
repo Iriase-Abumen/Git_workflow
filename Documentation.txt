@@ -1,0 +1,380 @@
+GIT WORKFLOW PROJECT DOCUMENTATION
+
+Repository: Git_workflow GitHub repository:
+https://github.com/Iriase-Abumen/Git_workflow Author: Iriase-Abumen
+
+1. PROJECT OVERVIEW
+
+This project was completed to practise and demonstrate the use of Git
+for version control and GitHub for hosting and collaboration.
+
+The exercises cover repository creation, commits, branching, feature
+development, merging, remote repository synchronisation, pull requests,
+fork-based contribution, .gitignore configuration and Git tags.
+
+The project uses a small Python application (app.py) as the example
+application and a separate fork of the public Spoon-Knife repository to
+practise contributing through a fork and pull request.
+
+2. REPOSITORY SETUP AND INITIAL COMMIT
+
+The local project directory was created and initialised as a Git
+repository. Git identity was configured so commits could be associated
+with the author.
+
+Typical setup commands:
+
+    git config --global user.name "Iriase-Abumen"
+    git config --global user.email "your-email@example.com"
+
+    mkdir Git_workflow
+    cd Git_workflow
+    git init
+
+A README file was added to introduce the project, followed by the first
+commit. The initial commit in the repository history is:
+
+    d06b038  Add README with project title
+
+The initial commit established the starting point for tracking changes.
+Files were subsequently staged with git add and saved in the repository
+history with git commit.
+
+Useful commands:
+
+    git status
+    git add README.md
+    git commit -m "Add README with project title"
+    git log --oneline
+
+3. BASIC GIT CONCEPTS PRACTISED
+
+Working directory: The project files being edited on the computer.
+
+Staging area: The area where selected changes are prepared before
+committing. The command git add places changes in the staging area.
+
+Commit: A recorded snapshot of staged changes. Each commit has an
+identifier and a message describing the change.
+
+Repository: The Git database containing the project’s commits and
+history.
+
+Branch: An independent line of development. A branch makes it possible
+to work on a change without immediately changing the main branch.
+
+Remote: A reference to a repository hosted elsewhere, such as GitHub.
+
+Pull request: A GitHub collaboration feature used to propose changes
+from one branch or repository to another for review and possible
+merging.
+
+4. BRANCHING AND FEATURE DEVELOPMENT
+
+The project used separate branches for application development and
+documentation work.
+
+Branches recorded in the repository include:
+
+    main
+        The primary branch containing the integrated project.
+
+    feature/greeting
+        Used to make the Python greeting application more interactive by
+        asking the user for their name.
+
+    docs/explain-readme
+        Used to improve the README by explaining the initial commit,
+        important Git concepts, branches and remote synchronisation.
+
+    docs/workflow-evidence
+        Used to expand the workflow documentation and record evidence of
+        the practical Git exercises.
+
+The feature branch included this commit:
+
+    81119b8  Made app.py personal by asking for name
+
+The feature branch was later merged into the main development history.
+The repository history also records the documentation branches and their
+integration through pull requests.
+
+Useful branching commands:
+
+    git branch
+    git branch -a
+    git switch -c feature/example
+    git switch main
+    git merge feature/example
+    git log --oneline --graph --decorate --all
+
+Branching keeps work organised and makes it easier to review changes
+before integrating them into the primary branch.
+
+5. MERGING AND CHANGE INTEGRATION
+
+After work was completed on a feature or documentation branch, the
+changes were integrated into the main branch.
+
+The repository history records a merge of the greeting feature branch
+and two documentation pull-request merges.
+
+Relevant history entries include:
+
+    6c44927  Merge branch 'feature/greeting'
+    3898a24  Merge pull request #1 from Iriase-Abumen/docs/explain-readme
+    d1129bb  Merge pull request #2 from Iriase-Abumen/docs/workflow-evidence
+
+The graph can be inspected with:
+
+    git log --oneline --graph --decorate --all
+
+When changes conflict, Git identifies the affected files and requires
+the conflicting sections to be reviewed and edited before the merge can
+be completed. After resolving a conflict, the corrected file is staged
+and the merge is completed with a commit if Git requires one.
+
+6. CONNECTING THE LOCAL REPOSITORY TO GITHUB
+
+The main local repository was connected to the GitHub repository using a
+remote named origin.
+
+Main repository:
+
+    https://github.com/Iriase-Abumen/Git_workflow
+
+Remote configuration can be inspected with:
+
+    git remote -v
+
+The main repository’s origin remote points to the GitHub repository
+owned by Iriase-Abumen.
+
+The remote branch information can be checked with:
+
+    git branch -avv
+
+This shows local branches, remote-tracking branches and, where
+configured, the upstream branch associated with a local branch.
+
+7. REMOTE SYNCHRONISATION: PUSH, FETCH AND PULL
+
+The project practised synchronising local work with GitHub.
+
+Push: Sends local commits to a remote repository.
+
+    git push origin main
+
+Fetch: Downloads remote updates and updates remote-tracking references
+without automatically merging those changes into the current local
+branch.
+
+    git fetch origin
+
+Pull: Fetches remote changes and integrates them into the current
+branch.
+
+    git pull origin main
+
+Status and history checks:
+
+    git status
+    git log --oneline -5
+    git branch -avv
+    git remote -v
+
+The latest verified local status supplied during the project showed:
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+    nothing to commit, working tree clean
+
+The latest verified commit at that point was:
+
+    5eee362  Improve README documentation and workflow evidence
+
+This confirmed that the local main branch and origin/main were
+synchronised at the time the status was checked.
+
+8. INTERNAL GITHUB PULL REQUESTS
+
+The project used GitHub pull requests to propose and integrate
+documentation changes.
+
+Pull request #1: https://github.com/Iriase-Abumen/Git_workflow/pull/1
+
+    This pull request was associated with the docs/explain-readme branch
+    and the first expanded documentation changes.
+
+Pull request #2: https://github.com/Iriase-Abumen/Git_workflow/pull/2
+
+    This pull request was associated with the docs/workflow-evidence branch
+    and expanded the documentation with practical workflow evidence.
+
+The local Git history records merge commits for both pull requests:
+
+    3898a24  Merge pull request #1 from Iriase-Abumen/docs/explain-readme
+    d1129bb  Merge pull request #2 from Iriase-Abumen/docs/workflow-evidence
+
+A pull request makes proposed changes visible on GitHub and provides a
+place for discussion, review and integration into the target branch.
+
+9. FORK-BASED CONTRIBUTION: SPOON-KNIFE
+
+A separate exercise practised contributing to another repository through
+GitHub’s fork workflow.
+
+Original repository: https://github.com/octocat/Spoon-Knife
+
+Personal fork: https://github.com/Iriase-Abumen/Spoon-Knife
+
+The local clone used two remotes:
+
+    origin
+        The user's fork:
+        https://github.com/Iriase-Abumen/Spoon-Knife.git
+
+    upstream
+        The original repository:
+        https://github.com/octocat/Spoon-Knife.git
+
+The upstream remote was corrected to point to the original octocat
+repository. The remote configuration was verified with:
+
+    git remote -v
+
+A feature branch named feature/add-my-note was used. A file named
+practice-note.txt was added and committed with the message:
+
+    Add practice note
+
+The recorded commit was:
+
+    a343e3c  Add practice note
+
+The branch was pushed to the user’s fork. The local branch was verified
+as tracking origin/feature/add-my-note and was reported as up to date.
+
+External pull request: https://github.com/octocat/Spoon-Knife/pull/42681
+
+This exercise demonstrates the fork, clone, branch, commit, push and
+pull request workflow used when contributing to a repository owned by
+someone else. This document does not assume that the external pull
+request was merged.
+
+10. IGNORING UNWANTED FILES WITH .GITIGNORE
+
+A .gitignore file was created to prevent generated files and local
+secrets from being added to version control.
+
+The project’s .gitignore rules include:
+
+    # Build artifacts
+    build/
+    *.pyc
+    __pycache__/
+
+    # Secrets
+    .env
+
+These rules exclude build output, Python bytecode/cache files and the
+local .env file from normal Git tracking.
+
+The project checked that .env was not tracked with:
+
+    git ls-files .env
+
+No output from that command indicated that .env was not present in the
+tracked-file list.
+
+Important: .gitignore does not remove a file that is already tracked.
+Such a file must first be removed from Git’s index if it should no
+longer be tracked.
+
+11. VERSION TAGGING
+
+A version tag was created to mark a point in the repository’s history.
+
+Tag:
+
+    v1.0.0
+
+The tag was inspected using:
+
+    git tag
+    git show v1.0.0
+
+Tags are useful for identifying releases or important milestones in a
+project’s development.
+
+12. SCREENSHOT AND OTHER PROJECT EVIDENCE
+
+The repository contains a Screenshot directory with images documenting
+parts of the practical work.
+
+The evidence should be reviewed alongside the GitHub repository and its
+commit history. Relevant evidence includes:
+
+    - Git configuration and repository workflow.
+    - The fork and feature-branch contribution to Spoon-Knife.
+    - The .gitignore setup and version tag.
+    - Terminal output showing Git status, branches, remotes and commits.
+
+To inspect the screenshot files locally:
+
+    ls -lah Screenshot/
+
+To inspect tracked screenshot files:
+
+    git ls-files Screenshot/
+
+13. USEFUL VERIFICATION COMMANDS
+
+The following commands can be used to review the completed repository:
+
+    git status
+    git branch -a
+    git remote -v
+    git log --oneline --graph --decorate --all
+    git tag
+    git show v1.0.0
+    git ls-files
+    git ls-files .env
+
+GitHub pages for reviewing the project:
+
+    Main repository:
+    https://github.com/Iriase-Abumen/Git_workflow
+
+    Branches:
+    https://github.com/Iriase-Abumen/Git_workflow/branches
+
+    Main branch commit history:
+    https://github.com/Iriase-Abumen/Git_workflow/commits/main
+
+    Pull request #1:
+    https://github.com/Iriase-Abumen/Git_workflow/pull/1
+
+    Pull request #2:
+    https://github.com/Iriase-Abumen/Git_workflow/pull/2
+
+    Personal Spoon-Knife fork:
+    https://github.com/Iriase-Abumen/Spoon-Knife
+
+    External Spoon-Knife pull request:
+    https://github.com/octocat/Spoon-Knife/pull/42681
+
+14. CONCLUSION
+
+This project provided practical experience with Git version control and
+GitHub collaboration. It covered creating a repository, recording
+commits, working with branches, integrating changes, connecting to
+remote repositories, synchronising changes, creating pull requests,
+contributing through a fork, ignoring generated or sensitive local
+files, and tagging a version.
+
+The repository history, branch list, pull requests, tags and screenshots
+provide supporting evidence of these activities.
+
+The documentation describes the workflow and includes the relevant
+repository references so that a reviewer can inspect the work directly.
