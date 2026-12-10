@@ -32,7 +32,7 @@ The practical exercises cover:
 The project was initialized using Git.
 
 ```bash
-git config --global user.name "Iriase-abumen"
+git config --global user.name "Iriase-Abumen"
 git config --global user.email "Iriaseabumen1@gmail.com"
 git init
 ```
@@ -51,7 +51,7 @@ git add app.py
 git commit -m "Add app.py with Hello message"
 ```
 
-This demonstrates the use of atomic commits, where each commit represents a logical change.
+This demonstrates atomic commits, where each commit represents a logical change.
 
 ## 4. Key Git Concepts
 
@@ -94,8 +94,6 @@ A merge conflict was deliberately introduced by modifying the same line of `app.
 Git identified the conflicting changes during the merge.
 
 The conflict was resolved manually by editing the affected file, removing the conflict markers and committing the resolved version.
-
-This demonstrated how Git handles conflicting changes during collaborative development.
 
 ## 6. Remote Synchronization with GitHub
 
@@ -148,7 +146,7 @@ This pull request introduced project documentation, key Git concepts, branching 
 **Branch:** `docs/workflow-evidence`  
 **Target:** `main`
 
-This pull request introduced expanded workflow documentation and evidence of the practical Git exercises.
+This pull request introduced expanded workflow documentation and practical assessment evidence.
 
 [View Pull Request #2](https://github.com/Iriase-Abumen/Git_workflow/pull/2)
 
